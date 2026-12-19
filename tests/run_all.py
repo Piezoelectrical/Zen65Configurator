@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 failed = []
 for name in sorted(os.listdir(here)):
     if name.startswith("test_") and name.endswith(".py"):
-               r = subprocess.run([sys.executable, os.path.join(here, name)], capture_output=True,
+    r = subprocess.run([sys.executable, os.path.join(here, name)], capture_output=True,
                            text=True, encoding="utf-8",
                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         print(("PASS " if r.returncode == 0 else "FAIL ") + name)
